@@ -122,7 +122,7 @@ function processResponse(response){
 
         req.headers({
             "x-rapidapi-host": "movie-database-imdb-alternative.p.rapidapi.com",
-            "x-rapidapi-key": "YOUR_RAPIDAPI_KEY",
+            "x-rapidapi-key": process.env.RAPIDAPI_KEY,
             "useQueryString": true
         });
 
@@ -151,7 +151,7 @@ function processResponse2(response){
 
         req.headers({
             "x-rapidapi-host": "movie-database-imdb-alternative.p.rapidapi.com",
-            "x-rapidapi-key": "YOUR_RAPIDAPI_KEY",
+            "x-rapidapi-key": process.env.RAPIDAPI_KEY,
             "useQueryString": true
         });
 
@@ -171,8 +171,8 @@ function storeIntoDatabase(response){
 
         var con = mysql.createConnection({
             host: "localhost",
-            user: "root",
-            password: "YOUR_MYSQL_PASSWORD",
+            user: process.env.MYSQL_USER,
+            password: process.env.MYSQL_PASSWORD,
             database: "mydb"
         });
 
@@ -210,8 +210,8 @@ function deleteFromDatabase(response){
         var mysql = require('mysql');
         var con = mysql.createConnection({
         host: "localhost",
-        user: "root",
-        password: "YOUR_MYSQL_PASSWORD",
+        user: process.env.MYSQL_USER,
+        password: process.env.MYSQL_PASSWORD,
         database: "mydb"
         });
         con.connect(function(err) {
@@ -231,8 +231,8 @@ function update(response1, response2){
         var mysql = require('mysql');
         var con = mysql.createConnection({
         host: "localhost",
-        user: "root",
-        password: "YOUR_MYSQL_PASSWORD",
+        user: process.env.MYSQL_USER,
+        password: process.env.MYSQL_PASSWORD,
         database: "mydb"
         });
         con.connect(function(err) {
@@ -252,8 +252,8 @@ function update2(response1, response2){
         var mysql = require('mysql');
         var con = mysql.createConnection({
         host: "localhost",
-        user: "root",
-        password: "YOUR_MYSQL_PASSWORD",
+        user: process.env.MYSQL_USER,
+        password: process.env.MYSQL_PASSWORD,
         database: "mydb"
         });
         con.connect(function(err) {
@@ -274,8 +274,8 @@ function update3(response1, response2){
         var mysql = require('mysql');
         var con = mysql.createConnection({
         host: "localhost",
-        user: "root",
-        password: "YOUR_MYSQL_PASSWORD",
+        user: process.env.MYSQL_USER,
+        password: process.env.MYSQL_PASSWORD,
         database: "mydb"
         });
         con.connect(function(err) {
@@ -296,8 +296,8 @@ function select(){
         var mysql = require('mysql');
         var con = mysql.createConnection({
         host: "localhost",
-        user: "root",
-        password: "YOUR_MYSQL_PASSWORD",
+        user: process.env.MYSQL_USER,
+        password: process.env.MYSQL_PASSWORD,
         database: "mydb"
         });
         con.connect(function(err) {
